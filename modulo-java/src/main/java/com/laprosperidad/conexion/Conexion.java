@@ -6,9 +6,11 @@ import java.sql.SQLException;
 
 public class Conexion {
 
-    private static final String URL = obtenerVariable(
-        "DB_URL",
-        "jdbc:postgresql://localhost:5432/prosperidad_db"
+    private static final String URL = normalizarURL(
+        obtenerVariable(
+            "DB_URL",
+            "jdbc:postgresql://localhost:5432/prosperidad_db"
+        )
     );
 
     private static final String USER = obtenerVariable(
@@ -27,6 +29,18 @@ public class Conexion {
         return (valor == null || valor.isBlank())
                 ? valorPredeterminado
                 : valor;
+    }
+
+    private static String normalizarURL(String url) {
+        if (url.startsWith("postgresql://")) {
+            return "jdbc:" + url;
+        }
+
+        if (url.startsWith("postgres://")) {
+            return "jdbc:postgresql://" + url.substring("postgres://".length());
+        }
+
+        return url;
     }
 
     public static Connection conectar() throws SQLException {
