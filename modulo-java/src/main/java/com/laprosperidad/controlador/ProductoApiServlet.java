@@ -45,8 +45,9 @@ public class ProductoApiServlet extends HttpServlet {
             responder(response, 200, producto);
 
         } catch (NumberFormatException e) {
-            responder(response, 400, Map.of("error", "ID no válido"));
+            responder(response, 400, Map.of("error", "ID no vÃ¡lido"));
         } catch (SQLException e) {
+            e.printStackTrace();
             responder(response, 500,
                     Map.of("error", "Error al consultar productos"));
         }
@@ -98,7 +99,7 @@ public class ProductoApiServlet extends HttpServlet {
                     || producto.getPrecio() < 0
                     || producto.getCantidad() < 0) {
                 responder(response, 400,
-                        Map.of("error", "Datos del producto no válidos"));
+                        Map.of("error", "Datos del producto no vÃ¡lidos"));
                 return;
             }
 
@@ -124,9 +125,9 @@ public class ProductoApiServlet extends HttpServlet {
 
         } catch (JsonSyntaxException e) {
             responder(response, 400,
-                    Map.of("error", "El formato JSON no es válido"));
+                    Map.of("error", "El formato JSON no es vÃ¡lido"));
         } catch (NumberFormatException e) {
-            responder(response, 400, Map.of("error", "ID no válido"));
+            responder(response, 400, Map.of("error", "ID no vÃ¡lido"));
         } catch (SQLException e) {
             responder(response, 500,
                     Map.of("error", "Error al guardar el producto"));
@@ -159,7 +160,7 @@ public class ProductoApiServlet extends HttpServlet {
             }
 
         } catch (NumberFormatException e) {
-            responder(response, 400, Map.of("error", "ID no válido"));
+            responder(response, 400, Map.of("error", "ID no vÃ¡lido"));
         } catch (SQLException e) {
             responder(response, 500,
                     Map.of("error", "Error al eliminar el producto"));
