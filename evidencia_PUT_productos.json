@@ -1,0 +1,7 @@
+﻿{
+    "id":  14,
+    "nombre":  "Producto prueba GA7",
+    "descripcion":  "Producto actualizado para evidencia PUT",
+    "precio":  1500.0,
+    "cantidad":  2
+}

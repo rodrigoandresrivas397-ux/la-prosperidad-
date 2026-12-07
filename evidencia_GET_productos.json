@@ -1,0 +1,40 @@
+﻿{
+    "value":  [
+                  {
+                      "id":  5,
+                      "nombre":  "Lapicero negro",
+                      "descripcion":  "Lapicero negro - prueba de actualización",
+                      "precio":  8000.0,
+                      "cantidad":  50
+                  },
+                  {
+                      "id":  7,
+                      "nombre":  "Resma de papel",
+                      "descripcion":  "Papel tamaño carta x 500 hojas",
+                      "precio":  18000.0,
+                      "cantidad":  20
+                  },
+                  {
+                      "id":  8,
+                      "nombre":  "Carpeta plastica",
+                      "descripcion":  "Carpeta tamaño oficio",
+                      "precio":  2500.0,
+                      "cantidad":  30
+                  },
+                  {
+                      "id":  9,
+                      "nombre":  "marcador ",
+                      "descripcion":  "color negro ",
+                      "precio":  2000.0,
+                      "cantidad":  1
+                  },
+                  {
+                      "id":  12,
+                      "nombre":  "Cuaderno",
+                      "descripcion":  "color negro ",
+                      "precio":  4000.0,
+                      "cantidad":  10
+                  }
+              ],
+    "Count":  5
+}
