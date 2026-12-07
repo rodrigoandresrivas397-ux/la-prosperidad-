@@ -1,0 +1,15 @@
+﻿erDiagram
+    PRODUCTOS {
+        INTEGER id PK
+        VARCHAR nombre
+        VARCHAR descripcion
+        NUMERIC precio
+        INTEGER cantidad
+    }
+
+    USUARIOS {
+        INTEGER id PK
+        VARCHAR nombre_usuario UK
+        VARCHAR password_hash
+        TIMESTAMP fecha_registro
+    }
