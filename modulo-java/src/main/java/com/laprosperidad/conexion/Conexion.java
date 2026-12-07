@@ -1,4 +1,3 @@
-
 package com.laprosperidad.conexion;
 
 import java.sql.Connection;
@@ -7,13 +6,28 @@ import java.sql.SQLException;
 
 public class Conexion {
 
-    private static final String URL =
-            "jdbc:postgresql://localhost:5432/prosperidad_db";
+    private static final String URL = obtenerVariable(
+        "DB_URL",
+        "jdbc:postgresql://localhost:5432/prosperidad_db"
+    );
 
-    private static final String USER = "postgres";
+    private static final String USER = obtenerVariable(
+        "DB_USER",
+        "postgres"
+    );
 
     private static final String PASSWORD =
-            System.getenv("DB_PASSWORD");
+        System.getenv("DB_PASSWORD");
+
+    private static String obtenerVariable(
+            String nombre, String valorPredeterminado) {
+
+        String valor = System.getenv(nombre);
+
+        return (valor == null || valor.isBlank())
+                ? valorPredeterminado
+                : valor;
+    }
 
     public static Connection conectar() throws SQLException {
 
