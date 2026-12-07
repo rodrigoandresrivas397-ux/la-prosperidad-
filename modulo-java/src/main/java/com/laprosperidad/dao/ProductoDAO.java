@@ -1,3 +1,4 @@
+
 package com.laprosperidad.dao;
 
 import com.laprosperidad.conexion.Conexion;
@@ -57,10 +58,12 @@ public class ProductoDAO {
 
         try (Connection con = Conexion.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setString(1, p.getNombre());
             ps.setString(2, p.getDescripcion());
             ps.setDouble(3, p.getPrecio());
             ps.setInt(4, p.getCantidad());
+
             return ps.executeUpdate() > 0;
         }
     }
@@ -70,11 +73,13 @@ public class ProductoDAO {
 
         try (Connection con = Conexion.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setString(1, p.getNombre());
             ps.setString(2, p.getDescripcion());
             ps.setDouble(3, p.getPrecio());
             ps.setInt(4, p.getCantidad());
             ps.setInt(5, p.getId());
+
             return ps.executeUpdate() > 0;
         }
     }
@@ -84,8 +89,10 @@ public class ProductoDAO {
 
         try (Connection con = Conexion.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         }
     }
 }
+
