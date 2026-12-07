@@ -1,0 +1,245 @@
+﻿openapi: 3.0.3
+info:
+  title: API REST - La Prosperidad
+  description: API para gestionar inventario y autenticación de usuarios.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8081/LaProsperidadWeb/api
+    description: Servidor local Apache Tomcat
+
+tags:
+  - name: Productos
+    description: Operaciones CRUD del inventario
+  - name: Autenticación
+    description: Registro e inicio de sesión
+
+paths:
+  /productos:
+    get:
+      tags:
+        - Productos
+      summary: Consultar todos los productos
+      responses:
+        '200':
+          description: Lista de productos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+        '500':
+          description: Error interno del servidor
+
+    post:
+      tags:
+        - Productos
+      summary: Registrar un producto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoEntrada'
+      responses:
+        '201':
+          description: Producto registrado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mensaje'
+        '400':
+          description: Datos incorrectos
+        '500':
+          description: Error interno del servidor
+
+  /productos/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Identificador del producto
+        schema:
+          type: integer
+          example: 5
+    get:
+      tags:
+        - Productos
+      summary: Consultar producto por ID
+      responses:
+        '200':
+          description: Producto encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '400':
+          description: ID no válido
+        '404':
+          description: Producto no encontrado
+        '500':
+          description: Error interno
+
+    put:
+      tags:
+        - Productos
+      summary: Actualizar producto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoEntrada'
+      responses:
+        '200':
+          description: Producto actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mensaje'
+        '400':
+          description: Datos incorrectos
+        '404':
+          description: Producto no encontrado
+        '500':
+          description: Error interno
+
+    delete:
+      tags:
+        - Productos
+      summary: Eliminar producto
+      responses:
+        '200':
+          description: Producto eliminado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mensaje'
+        '400':
+          description: ID no indicado o no válido
+        '404':
+          description: Producto no encontrado
+        '500':
+          description: Error interno
+
+  /auth/registro:
+    post:
+      tags:
+        - Autenticación
+      summary: Registrar usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credenciales'
+      responses:
+        '201':
+          description: Usuario registrado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mensaje'
+        '400':
+          description: Datos incompletos o JSON incorrecto
+        '409':
+          description: Nombre de usuario duplicado
+        '500':
+          description: Error interno o de base de datos
+
+  /auth/login:
+    post:
+      tags:
+        - Autenticación
+      summary: Iniciar sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credenciales'
+      responses:
+        '200':
+          description: Autenticación satisfactoria
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mensaje'
+        '400':
+          description: Datos incompletos o JSON incorrecto
+        '401':
+          description: Autenticación fallida
+        '500':
+          description: Error interno o de base de datos
+
+components:
+  schemas:
+    Producto:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 5
+        nombre:
+          type: string
+          example: Lapicero negro
+        descripcion:
+          type: string
+          nullable: true
+          example: Lapicero de tinta negra
+        precio:
+          type: number
+          format: double
+          example: 8000
+        cantidad:
+          type: integer
+          example: 50
+
+    ProductoEntrada:
+      type: object
+      required:
+        - nombre
+        - precio
+        - cantidad
+      properties:
+        nombre:
+          type: string
+          example: Cuaderno argollado
+        descripcion:
+          type: string
+          example: Cuaderno cuadriculado
+        precio:
+          type: number
+          minimum: 0
+          example: 5000
+        cantidad:
+          type: integer
+          minimum: 0
+          example: 10
+
+    Credenciales:
+      type: object
+      required:
+        - usuario
+        - password
+      properties:
+        usuario:
+          type: string
+          minLength: 3
+          maxLength: 50
+          example: usuario1
+        password:
+          type: string
+          format: password
+          minLength: 8
+          example: ClaveSegura123
+
+    Mensaje:
+      type: object
+      properties:
+        mensaje:
+          type: string
+          example: Operación realizada correctamente
+        error:
+          type: string
+          example: Producto no encontrado

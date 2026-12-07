@@ -1,44 +1,11 @@
-
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="java.util.List, java.util.Locale, com.laprosperidad.modelo.Producto" %>
-
-<%!
-    // Escapa caracteres especiales para mostrar datos de forma segura.
-    private String escapar(String valor) {
-        if (valor == null) return "";
-        return valor.replace("&", "&amp;")
-                    .replace("<", "&lt;")
-                    .replace(">", "&gt;")
-                    .replace("\"", "&quot;")
-                    .replace("'", "&#39;");
-    }
-%>
-
-<%
-    String mensaje = request.getParameter("mensaje");
-    Producto productoEditar = (Producto) request.getAttribute("productoEditar");
-    List<Producto> productos = (List<Producto>) request.getAttribute("productos");
-
-    int totalProductos = productos == null ? 0 : productos.size();
-    int unidades = 0;
-    double valorInventario = 0;
-
-    if (productos != null) {
-        for (Producto p : productos) {
-            unidades += p.getCantidad();
-            valorInventario += p.getPrecio() * p.getCantidad();
-        }
-    }
-%>
-
+﻿<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Prosperidad | Gestión de inventario</title>
-
-    <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Prosperidad | Gestión de inventario</title>
+<style>
         :root {
             --verde: #174d3b;
             --verde-claro: #e8f2ed;
@@ -235,7 +202,6 @@
         }
     </style>
 </head>
-
 <body>
 <header>
     <div class="marca">
@@ -245,7 +211,7 @@
             <p>Sistema de gestión de inventario</p>
         </div>
     </div>
-    <div class="estado">● Sistema de inventario</div>
+    <div class="estado">Sistema de inventario</div>
 </header>
 
 <main>
@@ -254,99 +220,61 @@
         <p>Administra y consulta los productos registrados en el sistema.</p>
     </section>
 
-    <% if (mensaje != null) { %>
-        <div class="alerta">
-            <% if ("guardado".equals(mensaje)) { %>
-                Producto registrado correctamente.
-            <% } else if ("actualizado".equals(mensaje)) { %>
-                Producto actualizado correctamente.
-            <% } else if ("eliminado".equals(mensaje)) { %>
-                Producto eliminado correctamente.
-            <% } else if ("no-encontrado".equals(mensaje)) { %>
-                No se encontró el producto solicitado.
-            <% } else { %>
-                Operación procesada.
-            <% } %>
-        </div>
-    <% } %>
+    <div id="mensaje" class="alerta" style="display:none;" role="status"></div>
 
     <section class="resumen">
         <div class="tarjeta">
             <span>Productos registrados</span>
-            <strong><%= totalProductos %></strong>
+            <strong id="totalProductos">0</strong>
         </div>
         <div class="tarjeta">
             <span>Unidades disponibles</span>
-            <strong><%= unidades %></strong>
+            <strong id="totalUnidades">0</strong>
         </div>
         <div class="tarjeta">
             <span>Valor del inventario</span>
-            <strong>$<%= String.format(Locale.US, "%,.2f", valorInventario) %></strong>
+            <strong id="valorInventario">$0</strong>
         </div>
     </section>
 
     <section class="contenido">
         <div class="panel">
-            <% if (productoEditar != null) { %>
-                <h3>Editar producto</h3>
-                <p class="subtitulo">Actualiza la información del producto.</p>
+            <h3 id="tituloFormulario">Nuevo producto</h3>
+            <p class="subtitulo">Completa los datos para agregar un producto.</p>
 
-                <form action="productos" method="post">
-                    <input type="hidden" name="accion" value="actualizar">
-                    <input type="hidden" name="id" value="<%= productoEditar.getId() %>">
+            <form id="formProducto">
+                <input type="hidden" id="productoId">
 
-                    <label for="nombre">Nombre del producto</label>
-                    <input id="nombre" type="text" name="nombre"
-                           value="<%= escapar(productoEditar.getNombre()) %>"
-                           maxlength="100" required>
+                <label for="nombre">Nombre del producto</label>
+                <input id="nombre" type="text" maxlength="100"
+                       placeholder="Ej. Cuaderno argollado" required>
 
-                    <label for="descripcion">Descripción</label>
-                    <input id="descripcion" type="text" name="descripcion"
-                           value="<%= escapar(productoEditar.getDescripcion()) %>"
-                           maxlength="255">
+                <label for="descripcion">Descripción</label>
+                <input id="descripcion" type="text" maxlength="255"
+                       placeholder="Descripción del producto">
 
-                    <label for="precio">Precio</label>
-                    <input id="precio" type="number" step="0.01" min="0"
-                           name="precio" value="<%= productoEditar.getPrecio() %>" required>
+                <label for="precio">Precio</label>
+                <input id="precio" type="number" step="0.01" min="0"
+                       placeholder="0.00" required>
 
-                    <label for="cantidad">Cantidad</label>
-                    <input id="cantidad" type="number" min="0" name="cantidad"
-                           value="<%= productoEditar.getCantidad() %>" required>
+                <label for="cantidad">Cantidad</label>
+                <input id="cantidad" type="number" min="0" step="1"
+                       placeholder="0" required>
 
-                    <button class="principal" type="submit">Guardar cambios</button>
-                    <a class="boton secundario" href="productos">Cancelar</a>
-                </form>
-            <% } else { %>
-                <h3>Nuevo producto</h3>
-                <p class="subtitulo">Completa los datos para agregar un producto.</p>
+                <button id="botonGuardar" class="principal" type="submit">
+                    + Registrar producto
+                </button>
 
-                <form action="productos" method="post">
-                    <input type="hidden" name="accion" value="insertar">
-
-                    <label for="nombre">Nombre del producto</label>
-                    <input id="nombre" type="text" name="nombre"
-                           placeholder="Ej. Cuaderno" maxlength="100" required>
-
-                    <label for="descripcion">Descripción</label>
-                    <input id="descripcion" type="text" name="descripcion"
-                           placeholder="Descripción del producto" maxlength="255">
-
-                    <label for="precio">Precio</label>
-                    <input id="precio" type="number" step="0.01" min="0"
-                           name="precio" placeholder="0.00" required>
-
-                    <label for="cantidad">Cantidad</label>
-                    <input id="cantidad" type="number" min="0" name="cantidad"
-                           placeholder="0" required>
-
-                    <button class="principal" type="submit">+ Registrar producto</button>
-                </form>
-            <% } %>
+                <button id="botonCancelar" class="boton secundario"
+                        type="button" style="display:none;">
+                    Cancelar edición
+                </button>
+            </form>
         </div>
 
         <div class="panel">
             <h3>Inventario de productos</h3>
-            <p class="subtitulo">Listado de productos almacenados en la base de datos.</p>
+            <p class="subtitulo">Listado consultado desde la API REST y almacenado en la base de datos.</p>
 
             <div class="tabla-contenedor">
                 <table>
@@ -360,34 +288,10 @@
                             <th>Acciones</th>
                         </tr>
                     </thead>
-                    <tbody>
-                    <% if (productos != null && !productos.isEmpty()) {
-                        for (Producto p : productos) { %>
+                    <tbody id="tablaProductos">
                         <tr>
-                            <td><%= p.getId() %></td>
-                            <td><strong><%= escapar(p.getNombre()) %></strong></td>
-                            <td><%= escapar(p.getDescripcion()) %></td>
-                            <td class="precio">$<%= String.format(Locale.US, "%,.2f", p.getPrecio()) %></td>
-                            <td><%= p.getCantidad() %></td>
-                            <td>
-                                <div class="acciones">
-                                    <a class="boton editar"
-                                       href="productos?accion=editar&id=<%= p.getId() %>">Editar</a>
-
-                                    <form action="productos" method="post"
-                                          onsubmit="return confirm('¿Deseas eliminar este producto?');">
-                                        <input type="hidden" name="accion" value="eliminar">
-                                        <input type="hidden" name="id" value="<%= p.getId() %>">
-                                        <button class="eliminar" type="submit">Eliminar</button>
-                                    </form>
-                                </div>
-                            </td>
+                            <td colspan="6" class="vacio">Cargando productos...</td>
                         </tr>
-                    <% } } else { %>
-                        <tr>
-                            <td colspan="6" class="vacio">No hay productos registrados.</td>
-                        </tr>
-                    <% } %>
                     </tbody>
                 </table>
             </div>
@@ -398,5 +302,10 @@
 <footer>
     La Prosperidad | Sistema de gestión de inventario
 </footer>
+
+<script>
+    window.APP_CONTEXT = '<%= request.getContextPath() %>';
+</script>
+<script src="<%= request.getContextPath() %>/js/productos.js" defer></script>
 </body>
 </html>
