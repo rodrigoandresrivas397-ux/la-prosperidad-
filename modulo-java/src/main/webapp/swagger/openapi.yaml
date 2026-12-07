@@ -4,6 +4,8 @@ info:
   description: API para gestionar inventario y autenticación de usuarios.
   version: 1.0.0
 servers:
+  - url: https://la-prosperidad-backend.onrender.com/api
+    description: Servidor de producción en Render
   - url: http://localhost:8081/LaProsperidadWeb/api
     description: Servidor local Apache Tomcat
 
@@ -243,3 +245,4 @@ components:
         error:
           type: string
           example: Producto no encontrado
+
