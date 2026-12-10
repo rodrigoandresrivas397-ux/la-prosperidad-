@@ -25,7 +25,9 @@ public class CorsFilter implements Filter {
         String origen = req.getHeader("Origin");
 
         if ("http://localhost:5500".equals(origen)
-                || "http://127.0.0.1:5500".equals(origen)) {
+                || "http://127.0.0.1:5500".equals(origen)
+                || "https://la-prosperidad-frontend.vercel.app".equals(origen)) {
+
             res.setHeader("Access-Control-Allow-Origin", origen);
             res.setHeader("Vary", "Origin");
             res.setHeader("Access-Control-Allow-Methods",
